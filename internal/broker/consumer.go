@@ -29,15 +29,19 @@ func NewConsumer(
 	processor MessageProcessor,
 	queueName string,
 	conn *rmq.AmqpConnection,
+	workers int,
 	logger *slog.Logger,
 ) *Consumer {
+	if workers < 1 {
+		workers = 3
+	}
 	if logger == nil {
 		logger = slog.Default()
 	}
 	return &Consumer{
 		conn:      conn,
 		processor: processor,
-		workers:   3,
+		workers:   workers,
 		queueName: queueName,
 		logger:    logger.With(slog.String("component", "consumer"), slog.String("queue", queueName)),
 	}
