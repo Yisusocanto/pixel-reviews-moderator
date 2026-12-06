@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Live Application (Pixel Reviews)
+    url: https://www.pixelreviews.app
+    about: Try Pixel Reviews in production
+  - name: Backend API Issues (pixel-reviews-api)
+    url: https://github.com/Yisusocanto/pixel-reviews-api/issues
+    about: FastAPI endpoints, moderation sweeper, or database issues
+  - name: Frontend Issues (pixel-reviews-frontend)
+    url: https://github.com/Yisusocanto/pixel-reviews-frontend/issues
+    about: UI, admin moderation dashboard, or Next.js client issues

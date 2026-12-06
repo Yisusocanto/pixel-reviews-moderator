@@ -1,0 +1,37 @@
+name: Bug Report
+description: Report a bug, false positive, or broker issue in Pixel Reviews Moderator
+title: "fix: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! Please check existing issues before creating a new one.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Describe the issue (e.g., rule false positive, RabbitMQ handling, Gemini parsing, callback error).
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps or Input to Reproduce
+      description: Provide sanitized sample input, message payload, or reproduction steps.
+    validations:
+      required: true
+  - type: textarea
+    id: expected_vs_actual
+    attributes:
+      label: Expected vs. Actual Behavior
+      description: What verdict or worker behavior did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: |
+        - Go version:
+        - OS / Docker:
