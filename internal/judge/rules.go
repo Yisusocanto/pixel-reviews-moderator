@@ -6,6 +6,8 @@ import (
 	"slices"
 	"strings"
 	"unicode"
+
+	"golang.org/x/text/unicode/norm"
 )
 
 var (
@@ -21,6 +23,31 @@ var (
 		"5", "s",
 		"7", "t",
 		"!", "i",
+	)
+
+	homoglyphReplacer = strings.NewReplacer(
+		"\u0430", "a", // Cyrillic а
+		"\u0435", "e", // Cyrillic е
+		"\u043E", "o", // Cyrillic о
+		"\u0440", "p", // Cyrillic р
+		"\u0441", "c", // Cyrillic с
+		"\u0443", "y", // Cyrillic у
+		"\u0445", "x", // Cyrillic х
+		"\u0456", "i", // Cyrillic і
+		"\u0458", "j", // Cyrillic ј
+		"\u043A", "k", // Cyrillic к
+		"\u043C", "m", // Cyrillic м
+		"\u0442", "t", // Cyrillic т
+		"\u0432", "b", // Cyrillic в
+		"\u043D", "h", // Cyrillic н
+		"\u03B1", "a", // Greek α
+		"\u03B5", "e", // Greek ε
+		"\u03BF", "o", // Greek ο
+		"\u03C1", "p", // Greek ρ
+		"\u03BA", "k", // Greek κ
+		"\u03C4", "t", // Greek τ
+		"\u03C7", "x", // Greek χ
+		"\u03B9", "i", // Greek ι
 	)
 
 	blockedWords = []string{
@@ -196,17 +223,19 @@ func isExcessiveShouting(text string) bool {
 
 func normalizeText(text string) string {
 	lower := strings.ToLower(text)
-	replaced := leetspeakReplacer.Replace(lower)
+	decomposed := norm.NFD.String(lower)
 
-	accentReplacer := strings.NewReplacer(
-		"á", "a",
-		"é", "e",
-		"í", "i",
-		"ó", "o",
-		"ú", "u",
-		"ü", "u",
-	)
-	replaced = accentReplacer.Replace(replaced)
+	var cleaned strings.Builder
+	cleaned.Grow(len(decomposed))
+	for _, r := range decomposed {
+		if unicode.Is(unicode.Cf, r) || unicode.Is(unicode.Mn, r) {
+			continue
+		}
+		cleaned.WriteRune(r)
+	}
+
+	replaced := homoglyphReplacer.Replace(cleaned.String())
+	replaced = leetspeakReplacer.Replace(replaced)
 
 	var collapsed strings.Builder
 	var prev rune

@@ -57,6 +57,30 @@ func TestRulesJudge_Evaluate(t *testing.T) {
 			wantVerdict: Doubt,
 			wantReason:  "excessive_caps",
 		},
+		{
+			name:        "rejects zero-width obfuscated blocked word",
+			content:     Content{Title: "Review", Body: "Eres un p\u200Bu\u200Ct\u200Do\uFEFF"},
+			wantVerdict: Reject,
+			wantReason:  "hate_or_harassment",
+		},
+		{
+			name:        "rejects NFD decomposed accented blocked phrase",
+			content:     Content{Title: "Mal", Body: "Mejor ma\u0301tate ya"},
+			wantVerdict: Reject,
+			wantReason:  "self_harm_or_threat",
+		},
+		{
+			name:        "rejects Cyrillic homoglyph obfuscated blocked word",
+			content:     Content{Title: "Bad", Body: "You are a r\u0435t\u0430rd"},
+			wantVerdict: Reject,
+			wantReason:  "hate_or_harassment",
+		},
+		{
+			name:        "approves legitimate multilingual gaming review with accents",
+			content:     Content{Title: "Excelente acción y música", Body: "Gráficos increíbles, 10/10 en español e inglés. ¡Muy recomendado!"},
+			wantVerdict: Approve,
+			wantReason:  "",
+		},
 	}
 
 	for _, tc := range tests {
