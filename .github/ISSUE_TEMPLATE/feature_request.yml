@@ -1,0 +1,25 @@
+name: Feature Request
+description: Propose a new moderation rule, worker improvement, or observability feature
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Problem / Motivation
+      description: What moderation gap, false positive, or operational issue does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the proposed behavior, configuration flags, or pipeline changes.
+    validations:
+      required: true
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: Contribution
+      options:
+        - label: I would like to work on implementing this feature
