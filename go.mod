@@ -6,6 +6,7 @@ require (
 	github.com/Azure/go-amqp v1.7.0
 	github.com/lpernett/godotenv v0.0.0-20230527005122-0de1d4c5ef5e
 	github.com/rabbitmq/rabbitmq-amqp-go-client v1.6.0
+	golang.org/x/text v0.44.0
 )
 
 require (
